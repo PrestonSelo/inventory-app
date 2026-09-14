@@ -9,8 +9,35 @@ exports.instrumentNewGet = (req, res) => {
 	res.render("instrument", { title: "Add" });
 };
 
-exports.instrumentEditGet = (req, res) => {
-	res.render("EditInstrument", { title: "Edit" });
+exports.instrumentEditGet = async (req, res) => {
+	const instrument = await queries.getInstrument(req.params.id);
+	const families = await queries.getAllFamilies();
+
+	res.render("editInstrument", {
+		title: "Edit",
+		instrument,
+		id: req.params.id,
+		families,
+	});
+};
+
+exports.instrumentEditPost = async (req, res) => {
+	const {
+		instrumentName,
+		instrumentFamily,
+		instrumentPrice,
+		instrumentQuantity,
+	} = req.body;
+
+	const instrument = await queries.editInstrument(
+		instrumentName,
+		instrumentFamily,
+		instrumentPrice,
+		instrumentQuantity,
+		req.params.id,
+	);
+
+	res.redirect("/instrument");
 };
 
 exports.instrumentDeleteGet = (req, res) => {

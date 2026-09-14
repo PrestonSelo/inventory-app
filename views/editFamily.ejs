@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/navbar') %>
+  <form action="/family/<%= id %>/edit" method="POST">
+    <div>
+        <label for="instrumentName">Instrument*</label>
+        <input type="text" id="instrumentName" name="instrumentName" value="<%=instrument.instrument%>" required>
+    </div>
+    <div>
+        <label for="instrumentFamily">Instrument Family*</label>
+        <select type="text" id="instrumentFamily" name="instrumentFamily" required>
+            <% families.forEach(family => { %>
+                <option value="<%=family.id%>"><%=family.family%></option>
+            <% }) %>
+        </select>   
+    </div>
+    <div>
+        <label for="instrumentPrice">Price*</label>
+        <input type="text" id="instrumentPrice" name="instrumentPrice" value="<%=instrument.price%>" required>
+    </div>
+    <div>
+        <label for="instrumentQuantity">Quantity*</label>
+        <input type="text" id="instrumentQuantity" name="instrumentQuantity" value="<%=instrument.quantity%>" required>
+    </div>
+    <button type="submit" class="submit">Submit</button>
+  </form>
+</body>
+</html>
